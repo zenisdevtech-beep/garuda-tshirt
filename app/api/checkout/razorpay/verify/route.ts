@@ -4,7 +4,8 @@ import { prisma } from '@/lib/prisma';
 import { getOrCreateCartSessionId } from '@/lib/auth';
 import { verifyRazorpayPaymentSignature, isRazorpayConfigured } from '@/lib/razorpay';
 import { verifyOrigin } from '@/lib/security';
-import { sendOrderConfirmationEmail } from '@/lib/email';
+import { sendOrderConfirmationEmail, sendAdminNewOrderEmail } from '@/lib/email';
+import { sendOrderConfirmationSms, sendAdminNewOrderSms } from '@/lib/sms';
 
 const schema = z.object({
   razorpayOrderId: z.string().min(1),
@@ -92,18 +93,45 @@ export async function POST(req: NextRequest) {
       return ord;
     });
 
-    const emailRes = await sendOrderConfirmationEmail({
-      orderNumber: updatedOrder.orderNumber,
-      customerName: updatedOrder.customerName,
-      customerEmail: updatedOrder.customerEmail,
-      total: updatedOrder.total,
-      paymentMethod: updatedOrder.paymentMethod,
-      paymentStatus: updatedOrder.paymentStatus,
-    });
+    const [emailRes, smsRes] = await Promise.all([
+      sendOrderConfirmationEmail({
+        orderNumber: updatedOrder.orderNumber,
+        customerName: updatedOrder.customerName,
+        customerEmail: updatedOrder.customerEmail,
+        total: updatedOrder.total,
+        paymentMethod: updatedOrder.paymentMethod,
+        paymentStatus: updatedOrder.paymentStatus,
+      }),
+      sendOrderConfirmationSms({
+        orderNumber: updatedOrder.orderNumber,
+        customerPhone: updatedOrder.customerPhone,
+        total: updatedOrder.total,
+        paymentMethod: updatedOrder.paymentMethod,
+        paymentStatus: updatedOrder.paymentStatus,
+      }),
+      sendAdminNewOrderEmail({
+        orderNumber: updatedOrder.orderNumber,
+        customerName: updatedOrder.customerName,
+        customerEmail: updatedOrder.customerEmail,
+        customerPhone: updatedOrder.customerPhone,
+        total: updatedOrder.total,
+        paymentMethod: updatedOrder.paymentMethod,
+        paymentStatus: updatedOrder.paymentStatus,
+        razorpayPaymentId: updatedOrder.razorpayPaymentId,
+        items: updatedOrder.items,
+      }),
+      sendAdminNewOrderSms({
+        orderNumber: updatedOrder.orderNumber,
+        customerName: updatedOrder.customerName,
+        total: updatedOrder.total,
+        paymentMethod: updatedOrder.paymentMethod,
+      }),
+    ]);
 
     return NextResponse.json({
       order: updatedOrder,
       emailSent: emailRes.sent,
+      smsSent: smsRes.sent,
     });
   } catch {
     return NextResponse.json({ error: 'Payment verification failed' }, { status: 500 });

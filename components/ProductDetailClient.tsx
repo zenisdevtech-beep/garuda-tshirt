@@ -174,18 +174,18 @@ export default function ProductDetailClient({ product, initialReviews, related }
 
   return (
     <div className="min-h-screen bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-10">
-        <nav className="flex items-center gap-2 text-[10px] tracking-ultra uppercase text-garud-muted mb-8">
-          <Link href="/" className="hover:text-garud-teal transition-colors">Home</Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 py-6 sm:py-10">
+        <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] tracking-[0.14em] sm:tracking-ultra uppercase text-garud-muted mb-6 sm:mb-8">
+          <Link href="/" className="hover:text-garud-teal transition-colors whitespace-nowrap">Home</Link>
           <span>/</span>
-          <Link href="/shop" className="hover:text-garud-teal transition-colors">Shop</Link>
+          <Link href="/shop" className="hover:text-garud-teal transition-colors whitespace-nowrap">Shop</Link>
           <span>/</span>
-          <Link href={`/shop?category=${product.category}`} className="hover:text-garud-teal transition-colors">{product.categoryLabel}</Link>
+          <Link href={`/shop?category=${product.category}`} className="hover:text-garud-teal transition-colors whitespace-nowrap">{product.categoryLabel}</Link>
           <span>/</span>
           <span className="text-garud-teal font-semibold">{product.name}</span>
         </nav>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 mb-16 sm:mb-20">
           {/* Image Gallery with Zoom */}
           <div className="space-y-3">
             <div
@@ -223,7 +223,7 @@ export default function ProductDetailClient({ product, initialReviews, related }
                   </span>
                 )}
               </div>
-              <span className="absolute bottom-3 right-3 bg-garud-cream/90 text-garud-teal text-[10px] px-2.5 py-1 flex items-center gap-1 border border-garud-cream-border">
+              <span className="hidden md:flex absolute bottom-3 right-3 bg-garud-cream/90 text-garud-teal text-[10px] px-2.5 py-1 items-center gap-1 border border-garud-cream-border">
                 <ZoomIn size={12} /> Hover to Zoom
               </span>
             </div>
@@ -247,18 +247,18 @@ export default function ProductDetailClient({ product, initialReviews, related }
 
           {/* Product Details */}
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-garud-teal text-[10px] tracking-mega uppercase font-bold">{product.categoryLabel} · SKU {product.sku}</p>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <p className="text-garud-teal text-[10px] tracking-[0.16em] sm:tracking-mega uppercase font-bold truncate">{product.categoryLabel} · {product.sku}</p>
               <button
                 onClick={() => toggleWishlist(product.id)}
-                className="flex items-center gap-1.5 text-xs text-garud-teal hover:text-garud-ochre font-semibold"
+                className="flex items-center gap-1.5 text-xs text-garud-teal hover:text-garud-ochre font-semibold flex-shrink-0"
               >
                 <Heart size={15} className={isWishlisted ? 'fill-garud-ochre text-garud-ochre' : ''} />
                 {isWishlisted ? 'Saved' : 'Wishlist'}
               </button>
             </div>
 
-            <h1 className="font-display text-3xl md:text-5xl tracking-widest text-garud-teal font-bold mb-3">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl tracking-[0.1em] sm:tracking-widest text-garud-teal font-bold mb-3">
               {product.name.toUpperCase()}
             </h1>
 
@@ -429,15 +429,15 @@ export default function ProductDetailClient({ product, initialReviews, related }
             </form>
 
             {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-3 mb-8">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-8">
               {[
                 { icon: Truck, label: 'Free Shipping', sub: 'Above ₹999' },
-                { icon: Shield, label: '100% Genuine', sub: 'Verified Products' },
+                { icon: Shield, label: '100% Genuine', sub: 'Verified' },
                 { icon: RotateCcw, label: 'Easy Returns', sub: '7-day policy' },
               ].map(({ icon: Icon, label, sub }, i) => (
-                <div key={i} className="bg-garud-cream-dark border border-garud-cream-border p-3 text-center">
-                  <Icon size={16} className="mx-auto text-garud-teal mb-1.5" />
-                  <p className="text-garud-teal text-[10px] font-bold tracking-ultra uppercase">{label}</p>
+                <div key={i} className="bg-garud-cream-dark border border-garud-cream-border p-2.5 sm:p-3 text-center">
+                  <Icon size={15} className="mx-auto text-garud-teal mb-1" />
+                  <p className="text-garud-teal text-[9px] sm:text-[10px] font-bold tracking-wider sm:tracking-ultra uppercase">{label}</p>
                   <p className="text-garud-muted text-[9px]">{sub}</p>
                 </div>
               ))}
@@ -569,7 +569,7 @@ export default function ProductDetailClient({ product, initialReviews, related }
           <div>
             <div className="teal-line mb-10" />
             <h2 className="font-display text-3xl md:text-4xl tracking-widest text-garud-teal font-bold mb-10">YOU MAY ALSO LIKE</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
               {related.map(p => (
                 <ProductCard key={p.id} product={p} />
               ))}

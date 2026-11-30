@@ -137,6 +137,48 @@ export async function sendOrderStatusEmail(order: {
   });
 }
 
+export async function sendAdminNewOrderEmail(order: {
+  orderNumber: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  total: number;
+  paymentMethod: string;
+  paymentStatus: string;
+  razorpayPaymentId?: string | null;
+  items?: Array<{ productName: string; size: string; color: string; quantity: number; totalPrice: number }>;
+}) {
+  const businessEmail = process.env.BUSINESS_CONTACT_EMAIL || process.env.SMTP_USER;
+  if (!businessEmail) {
+    return { sent: false, reason: 'BUSINESS_CONTACT_EMAIL not configured.' };
+  }
+
+  const itemsHtml = (order.items || [])
+    .map(
+      i =>
+        `<li>${i.productName} (${i.size}, ${i.color}) × ${i.quantity} — ₹${i.totalPrice.toLocaleString('en-IN')}</li>`
+    )
+    .join('');
+
+  return sendEmail({
+    to: businessEmail,
+    subject: `[GARUD New Order] ${order.orderNumber} — ₹${order.total.toLocaleString('en-IN')} (${order.paymentStatus})`,
+    html: `
+      <div style="font-family:sans-serif;background:#FBF4D8;color:#0B4654;padding:28px;max-width:600px;margin:auto;border:1px solid #DFD1A0;">
+        <h1 style="letter-spacing:4px;">GARUD ADMIN ALERT</h1>
+        <h2>New Order Received: ${order.orderNumber}</h2>
+        <p><strong>Customer:</strong> ${order.customerName}</p>
+        <p><strong>Email:</strong> ${order.customerEmail}</p>
+        <p><strong>Phone:</strong> ${order.customerPhone}</p>
+        <p><strong>Payment:</strong> ${order.paymentMethod} (${order.paymentStatus})</p>
+        ${order.razorpayPaymentId ? `<p><strong>Razorpay Payment ID:</strong> ${order.razorpayPaymentId}</p>` : ''}
+        <p><strong>Total:</strong> ₹${order.total.toLocaleString('en-IN')}</p>
+        ${itemsHtml ? `<h3>Items</h3><ul>${itemsHtml}</ul>` : ''}
+      </div>
+    `,
+  });
+}
+
 export async function sendPasswordResetEmail(email: string, resetUrl: string) {
   return sendEmail({
     to: email,

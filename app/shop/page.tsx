@@ -259,7 +259,7 @@ function ShopContent() {
         <div className="teal-line mb-10" />
 
         {loading && products.length === 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
             {[1, 2, 3, 4].map(n => (
               <div key={n} className="aspect-[3/4] bg-garud-cream-dark animate-pulse border border-garud-cream-border" />
             ))}
@@ -271,7 +271,7 @@ function ShopContent() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
               {products.map(product => (
                 <ProductCard key={product.id} product={product} />
               ))}

@@ -72,11 +72,20 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeCoupon, setActiveCoupon] = useState<string | null>(null);
+  const [activeCoupon, setActiveCoupon] = useState<string | null>(() => {
+    if (typeof window !== 'undefined') {
+      return sessionStorage.getItem('garud_coupon');
+    }
+    return null;
+  });
 
   const refreshCart = useCallback(async (couponOverride?: string | null) => {
     try {
       const code = couponOverride !== undefined ? couponOverride : activeCoupon;
+      if (couponOverride === null && typeof window !== 'undefined') {
+        sessionStorage.removeItem('garud_coupon');
+        setActiveCoupon(null);
+      }
       const url = code ? `/api/cart?coupon=${encodeURIComponent(code)}` : '/api/cart';
       const res = await fetch(url);
       if (res.ok) {
@@ -116,7 +125,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       setError(data.error || 'Could not add item');
       return { ok: false, error: data.error || 'Could not add item' };
     }
-    setState(data);
+    if (activeCoupon) {
+      await refreshCart(activeCoupon);
+    } else {
+      setState(data);
+    }
     if (openDrawer) setIsOpen(true);
     return { ok: true };
   };
@@ -158,25 +171,42 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const applyCoupon = async (code: string) => {
+    const trimmed = code.trim().toUpperCase();
     const res = await fetch('/api/cart/coupon', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code }),
+      body: JSON.stringify({ code: trimmed }),
     });
     const data = (await res.json()) as CartState;
     if (res.ok && data.couponValid) {
+      if (typeof window !== 'undefined' && data.couponCode) {
+        sessionStorage.setItem('garud_coupon', data.couponCode);
+      }
       setActiveCoupon(data.couponCode);
       setState(data);
       return { ok: true, message: data.couponMessage };
     }
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('garud_coupon');
+    }
     setActiveCoupon(null);
-    setState(prev => ({ ...prev, discount: 0, couponCode: null, couponValid: false, couponMessage: data.couponMessage || 'Invalid coupon' }));
+    setState(prev => ({
+      ...prev,
+      discount: 0,
+      couponCode: null,
+      couponValid: false,
+      total: Math.max(0, prev.subtotal) + prev.shippingCharge,
+      couponMessage: data.couponMessage || 'Invalid coupon',
+    }));
     return { ok: false, message: data.couponMessage || 'Invalid coupon code' };
   };
 
   const clearCart = async () => {
     const res = await fetch('/api/cart', { method: 'DELETE' });
     if (res.ok) {
+      if (typeof window !== 'undefined') {
+        sessionStorage.removeItem('garud_coupon');
+      }
       setActiveCoupon(null);
       setState(await res.json());
     }

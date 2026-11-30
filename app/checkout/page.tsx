@@ -41,7 +41,7 @@ export default function CheckoutPage() {
 
   const [notes, setNotes] = useState('');
   const [couponInput, setCouponInput] = useState(state.couponCode || '');
-  const [couponMsg, setCouponMsg] = useState('');
+  const [couponStatus, setCouponStatus] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const [paymentMethod, setPaymentMethod] = useState<'RAZORPAY' | 'COD'>('COD');
   const [pinStatus, setPinStatus] = useState<{ serviceable: boolean; message: string } | null>(null);
@@ -56,19 +56,34 @@ export default function CheckoutPage() {
     }
   }, [user]);
 
-  const checkPin = async (pin: string) => {
+  const checkPin = async (pin: string, target: 'shipping' | 'billing' = 'shipping') => {
     if (!/^\d{6}$/.test(pin)) {
-      setPinStatus({ serviceable: false, message: 'Enter a valid 6-digit PIN code.' });
+      if (target === 'shipping') {
+        setPinStatus({ serviceable: false, message: 'Enter a valid 6-digit PIN code.' });
+      }
       return;
     }
-    const res = await fetch(`/api/shipping/check?pincode=${pin}&cod=${paymentMethod === 'COD'}`);
-    const data = await res.json();
-    setPinStatus({ serviceable: Boolean(data.serviceable), message: data.message });
+    try {
+      const res = await fetch(`/api/shipping/check?pincode=${pin}&cod=${paymentMethod === 'COD'}`);
+      const data = await res.json();
+      if (target === 'shipping') {
+        setPinStatus({ serviceable: Boolean(data.serviceable), message: data.message });
+        if (data.city) setShippingCity(data.city);
+        if (data.state) setShippingState(data.state);
+      } else {
+        if (data.city) setBillingCity(data.city);
+        if (data.state) setBillingState(data.state);
+      }
+    } catch {
+      if (target === 'shipping') {
+        setPinStatus({ serviceable: false, message: 'Could not verify PIN code.' });
+      }
+    }
   };
 
   const handleApplyCoupon = async () => {
     const res = await applyCoupon(couponInput);
-    setCouponMsg(res.message);
+    setCouponStatus({ ok: res.ok, msg: res.message });
   };
 
   const buildPayload = () => {
@@ -304,7 +319,11 @@ export default function CheckoutPage() {
                     required
                     maxLength={6}
                     value={shippingPin}
-                    onChange={e => setShippingPin(e.target.value.replace(/\D/g, ''))}
+                    onChange={e => {
+                      const val = e.target.value.replace(/\D/g, '');
+                      setShippingPin(val);
+                      if (val.length === 6) checkPin(val, 'shipping');
+                    }}
                     placeholder="PIN Code (6 digits) *"
                     className="flex-1 bg-garud-cream border border-garud-cream-border px-3.5 py-3 text-sm outline-none focus:border-garud-teal"
                   />
@@ -383,7 +402,11 @@ export default function CheckoutPage() {
                       required
                       maxLength={6}
                       value={billingPin}
-                      onChange={e => setBillingPin(e.target.value.replace(/\D/g, ''))}
+                      onChange={e => {
+                        const val = e.target.value.replace(/\D/g, '');
+                        setBillingPin(val);
+                        if (val.length === 6) checkPin(val, 'billing');
+                      }}
                       placeholder="PIN Code *"
                       className="bg-garud-cream border border-garud-cream-border px-3.5 py-3 text-sm outline-none focus:border-garud-teal"
                     />
@@ -478,7 +501,13 @@ export default function CheckoutPage() {
                   type="text"
                   value={couponInput}
                   onChange={e => setCouponInput(e.target.value)}
-                  placeholder="Coupon code"
+                  onKeyDown={e => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleApplyCoupon();
+                    }
+                  }}
+                  placeholder="Coupon code (e.g. GARUD10)"
                   className="flex-1 bg-garud-cream border border-garud-cream-border px-3 py-2 text-xs outline-none focus:border-garud-teal"
                 />
                 <button
@@ -489,7 +518,11 @@ export default function CheckoutPage() {
                   Apply
                 </button>
               </div>
-              {couponMsg && <p className="text-xs text-garud-teal font-semibold">{couponMsg}</p>}
+              {couponStatus && (
+                <p className={`text-xs font-semibold ${couponStatus.ok ? 'text-garud-teal' : 'text-red-700'}`}>
+                  {couponStatus.msg}
+                </p>
+              )}
 
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">

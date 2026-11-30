@@ -183,6 +183,12 @@ export default function CartPage() {
                     type="text"
                     value={promoCode}
                     onChange={e => setPromoCode(e.target.value)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleApplyPromo();
+                      }
+                    }}
                     placeholder="Coupon code (e.g. GARUD10)"
                     className="flex-1 bg-garud-cream border border-garud-cream-border text-garud-ink placeholder:text-garud-muted/60 px-3 py-2.5 text-xs outline-none focus:border-garud-teal"
                   />

@@ -69,7 +69,7 @@ export default function ContactPage() {
                 <MapPin size={18} className="text-garud-teal mt-0.5" />
                 <div>
                   <p className="font-bold text-garud-teal text-xs uppercase tracking-ultra">Studio</p>
-                  <p className="text-garud-ink">Mumbai, Maharashtra, Bharat</p>
+                  <p className="text-garud-ink">Vadodara, Gujarat, Bharat</p>
                 </div>
               </div>
             </div>

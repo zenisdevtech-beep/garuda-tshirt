@@ -246,7 +246,7 @@ function AccountContent() {
               <Link href="/shop" className="btn-teal">Browse Collection</Link>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
               {wishlist.map(p => <ProductCard key={p.id} product={p} />)}
             </div>
           )
@@ -286,7 +286,26 @@ function AccountContent() {
               <div className="grid grid-cols-3 gap-3">
                 <input type="text" required value={addrCity} onChange={e => setAddrCity(e.target.value)} placeholder="City" className="bg-garud-cream border border-garud-cream-border px-3 py-2.5 text-xs outline-none" />
                 <input type="text" required value={addrState} onChange={e => setAddrState(e.target.value)} placeholder="State" className="bg-garud-cream border border-garud-cream-border px-3 py-2.5 text-xs outline-none" />
-                <input type="text" required maxLength={6} value={addrPin} onChange={e => setAddrPin(e.target.value.replace(/\D/g, ''))} placeholder="PIN Code" className="bg-garud-cream border border-garud-cream-border px-3 py-2.5 text-xs outline-none" />
+                <input
+                  type="text"
+                  required
+                  maxLength={6}
+                  value={addrPin}
+                  onChange={async e => {
+                    const val = e.target.value.replace(/\D/g, '');
+                    setAddrPin(val);
+                    if (val.length === 6) {
+                      try {
+                        const r = await fetch(`/api/shipping/check?pincode=${val}`);
+                        const d = await r.json();
+                        if (d.city) setAddrCity(d.city);
+                        if (d.state) setAddrState(d.state);
+                      } catch {}
+                    }
+                  }}
+                  placeholder="PIN Code"
+                  className="bg-garud-cream border border-garud-cream-border px-3 py-2.5 text-xs outline-none"
+                />
               </div>
               <button type="submit" className="btn-teal w-full text-center">Save Address</button>
             </form>

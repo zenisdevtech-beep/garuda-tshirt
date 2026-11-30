@@ -5,6 +5,7 @@ import { requireAdmin } from '@/lib/auth';
 import { verifyOrigin } from '@/lib/security';
 import { createShiprocketOrder } from '@/lib/shiprocket';
 import { sendOrderStatusEmail } from '@/lib/email';
+import { sendOrderStatusSms } from '@/lib/sms';
 
 const VALID_STATUSES = [
   'PENDING',
@@ -111,21 +112,31 @@ export async function PATCH(req: NextRequest) {
     });
 
     let emailResult: { sent: boolean; reason?: string } | null = null;
+    let smsResult: { sent: boolean; reason?: string } | null = null;
     if (parsed.data.orderStatus && parsed.data.orderStatus !== existing.orderStatus) {
-      emailResult = await sendOrderStatusEmail({
-        orderNumber: updated.orderNumber,
-        customerName: updated.customerName,
-        customerEmail: updated.customerEmail,
-        orderStatus: updated.orderStatus,
-        awbCode: updated.awbCode,
-        courierName: updated.courierName,
-      });
+      [emailResult, smsResult] = await Promise.all([
+        sendOrderStatusEmail({
+          orderNumber: updated.orderNumber,
+          customerName: updated.customerName,
+          customerEmail: updated.customerEmail,
+          orderStatus: updated.orderStatus,
+          awbCode: updated.awbCode,
+          courierName: updated.courierName,
+        }),
+        sendOrderStatusSms({
+          orderNumber: updated.orderNumber,
+          customerPhone: updated.customerPhone,
+          orderStatus: updated.orderStatus,
+          awbCode: updated.awbCode,
+        }),
+      ]);
     }
 
     return NextResponse.json({
       order: updated,
       ...(shiprocketNotice ? { shiprocketNotice } : {}),
       ...(emailResult ? { emailSent: emailResult.sent, emailNotice: emailResult.reason } : {}),
+      ...(smsResult ? { smsSent: smsResult.sent, smsNotice: smsResult.reason } : {}),
     });
   } catch (err) {
     return NextResponse.json(

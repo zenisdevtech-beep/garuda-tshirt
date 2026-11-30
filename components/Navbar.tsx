@@ -10,6 +10,7 @@ import { useAuth } from '@/context/AuthContext';
 import type { ProductDTO } from '@/lib/product-utils';
 
 const navLinks = [
+  { label: 'Home', href: '/' },
   { label: 'Shop', href: '/shop' },
   { label: 'Collections', href: '/collections' },
   { label: 'New Arrivals', href: '/new-arrivals' },
@@ -265,13 +266,13 @@ export default function Navbar() {
               <X size={24} />
             </button>
           </div>
-          <div className="flex-1 flex flex-col justify-center px-8 gap-6 overflow-y-auto">
+          <div className="flex-1 flex flex-col justify-center px-6 gap-5 overflow-y-auto">
             {navLinks.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="font-display text-3xl tracking-widest text-garud-teal hover:text-garud-ochre transition-colors"
+                className="font-display text-2xl sm:text-3xl tracking-[0.14em] text-garud-teal hover:text-garud-ochre transition-colors font-bold"
               >
                 {link.label}
               </Link>
@@ -281,23 +282,23 @@ export default function Navbar() {
               <Link
                 href="/account"
                 onClick={() => setMenuOpen(false)}
-                className="text-sm tracking-ultra uppercase font-semibold text-garud-teal"
+                className="text-xs tracking-[0.16em] uppercase font-semibold text-garud-teal"
               >
                 Account ({user.name})
               </Link>
             ) : (
-              <div className="flex gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 <Link
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="btn-outline-teal text-xs px-5 py-2.5"
+                  className="btn-outline-teal text-[11px] tracking-[0.15em] px-4 py-3 whitespace-nowrap text-center"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setMenuOpen(false)}
-                  className="btn-teal text-xs px-5 py-2.5"
+                  className="btn-teal text-[11px] tracking-[0.15em] px-4 py-3 whitespace-nowrap text-center"
                 >
                   Sign Up
                 </Link>
@@ -306,13 +307,13 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setMenuOpen(false)}
-              className="text-sm tracking-ultra uppercase font-semibold text-garud-muted"
+              className="text-xs tracking-[0.18em] uppercase font-semibold text-garud-muted"
             >
               Contact Us
             </Link>
           </div>
-          <div className="px-8 py-6 border-t border-garud-cream-border">
-            <p className="text-garud-muted text-xs tracking-ultra uppercase">Born from myth. Worn by warriors.</p>
+          <div className="px-6 py-5 border-t border-garud-cream-border">
+            <p className="text-garud-muted text-[10px] tracking-[0.16em] uppercase">Born from myth. Worn by warriors.</p>
           </div>
         </div>
       )}

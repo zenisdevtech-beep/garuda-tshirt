@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { verifyRazorpayWebhookSignature } from '@/lib/razorpay';
+import { sendOrderConfirmationEmail, sendAdminNewOrderEmail } from '@/lib/email';
+import { sendOrderConfirmationSms, sendAdminNewOrderSms } from '@/lib/sms';
 
 export async function POST(req: NextRequest) {
   const rawBody = await req.text();
@@ -52,6 +54,41 @@ export async function POST(req: NextRequest) {
           },
         });
       });
+
+      await Promise.all([
+        sendOrderConfirmationEmail({
+          orderNumber: order.orderNumber,
+          customerName: order.customerName,
+          customerEmail: order.customerEmail,
+          total: order.total,
+          paymentMethod: order.paymentMethod,
+          paymentStatus: 'PAID',
+        }),
+        sendOrderConfirmationSms({
+          orderNumber: order.orderNumber,
+          customerPhone: order.customerPhone,
+          total: order.total,
+          paymentMethod: order.paymentMethod,
+          paymentStatus: 'PAID',
+        }),
+        sendAdminNewOrderEmail({
+          orderNumber: order.orderNumber,
+          customerName: order.customerName,
+          customerEmail: order.customerEmail,
+          customerPhone: order.customerPhone,
+          total: order.total,
+          paymentMethod: order.paymentMethod,
+          paymentStatus: 'PAID',
+          razorpayPaymentId: razorpayPaymentId ?? order.razorpayPaymentId,
+          items: order.items,
+        }),
+        sendAdminNewOrderSms({
+          orderNumber: order.orderNumber,
+          customerName: order.customerName,
+          total: order.total,
+          paymentMethod: order.paymentMethod,
+        }),
+      ]);
     } else if (eventType === 'payment.failed' && order.paymentStatus === 'PENDING') {
       await prisma.order.update({
         where: { id: order.id },

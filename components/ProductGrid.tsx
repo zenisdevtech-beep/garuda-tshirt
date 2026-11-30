@@ -35,9 +35,9 @@ export default function ProductGrid({
         >
           <div>
             {subtitle && (
-              <p className="text-garud-teal text-xs tracking-mega uppercase font-semibold mb-3">{subtitle}</p>
+              <p className="text-garud-teal text-[11px] sm:text-xs tracking-[0.22em] sm:tracking-mega uppercase font-semibold mb-2 sm:mb-3">{subtitle}</p>
             )}
-            <h2 className="font-display text-4xl md:text-6xl tracking-widest text-garud-teal font-bold">{title}</h2>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl tracking-[0.12em] sm:tracking-widest text-garud-teal font-bold">{title}</h2>
           </div>
           <Link href={viewAllHref} className="text-garud-muted hover:text-garud-teal text-xs tracking-ultra uppercase transition-colors font-semibold">
             {viewAllLabel} →
@@ -46,7 +46,7 @@ export default function ProductGrid({
 
         <div className="teal-line mb-12" />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
           {products.map((product, i) => (
             <motion.div
               key={product.id}

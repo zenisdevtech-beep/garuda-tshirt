@@ -28,16 +28,16 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.15 }}
             className="lg:col-span-7"
           >
-            <p className="text-garud-cream/80 text-xs tracking-mega uppercase font-semibold mb-5 flex items-center gap-3">
-              <span className="w-10 h-[1px] bg-garud-ochre inline-block" />
+            <p className="text-garud-cream/80 text-[10px] sm:text-xs tracking-[0.22em] sm:tracking-mega uppercase font-semibold mb-4 sm:mb-5 flex items-center gap-3">
+              <span className="w-8 sm:w-10 h-[1px] bg-garud-ochre inline-block flex-shrink-0" />
               Mythic Indian Streetwear · AW 2024
             </p>
 
-            <h1 className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] leading-[0.95] tracking-wider text-garud-cream mb-2 font-bold">
+            <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] leading-[0.95] tracking-wider text-garud-cream mb-2 font-bold">
               BORN FROM
             </h1>
             <h1
-              className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] leading-[0.95] tracking-wider mb-7 font-bold"
+              className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] leading-[0.95] tracking-wider mb-6 sm:mb-7 font-bold"
               style={{
                 WebkitTextStroke: '1.5px #FBF4D8',
                 color: 'transparent',
@@ -46,7 +46,7 @@ export default function Hero() {
               MYTH
             </h1>
 
-            <p className="text-garud-cream/75 text-sm md:text-base tracking-widest uppercase mb-10 font-light max-w-lg leading-relaxed">
+            <p className="text-garud-cream/75 text-xs sm:text-sm md:text-base tracking-[0.14em] sm:tracking-widest uppercase mb-8 sm:mb-10 font-light max-w-lg leading-relaxed">
               Worn by warriors. Forged in heritage. Heavyweight streetwear crafted for the modern Indian vanguard.
             </p>
 

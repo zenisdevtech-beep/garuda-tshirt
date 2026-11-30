@@ -4,7 +4,8 @@ import { prisma } from '@/lib/prisma';
 import { getOrCreateCartSessionId, getSessionUser } from '@/lib/auth';
 import { calculateServerCart } from '@/lib/cart-server';
 import { checkRateLimit, verifyOrigin, sanitizeText } from '@/lib/security';
-import { sendOrderConfirmationEmail } from '@/lib/email';
+import { sendOrderConfirmationEmail, sendAdminNewOrderEmail } from '@/lib/email';
+import { sendOrderConfirmationSms, sendAdminNewOrderSms } from '@/lib/sms';
 
 const addressSchema = z.object({
   line1: z.string().min(4, 'Address line is required'),
@@ -132,19 +133,46 @@ export async function POST(req: NextRequest) {
       return created;
     });
 
-    const emailRes = await sendOrderConfirmationEmail({
-      orderNumber: order.orderNumber,
-      customerName: order.customerName,
-      customerEmail: order.customerEmail,
-      total: order.total,
-      paymentMethod: order.paymentMethod,
-      paymentStatus: order.paymentStatus,
-    });
+    const [emailRes, smsRes] = await Promise.all([
+      sendOrderConfirmationEmail({
+        orderNumber: order.orderNumber,
+        customerName: order.customerName,
+        customerEmail: order.customerEmail,
+        total: order.total,
+        paymentMethod: order.paymentMethod,
+        paymentStatus: order.paymentStatus,
+      }),
+      sendOrderConfirmationSms({
+        orderNumber: order.orderNumber,
+        customerPhone: order.customerPhone,
+        total: order.total,
+        paymentMethod: order.paymentMethod,
+        paymentStatus: order.paymentStatus,
+      }),
+      sendAdminNewOrderEmail({
+        orderNumber: order.orderNumber,
+        customerName: order.customerName,
+        customerEmail: order.customerEmail,
+        customerPhone: order.customerPhone,
+        total: order.total,
+        paymentMethod: order.paymentMethod,
+        paymentStatus: order.paymentStatus,
+        items: order.items,
+      }),
+      sendAdminNewOrderSms({
+        orderNumber: order.orderNumber,
+        customerName: order.customerName,
+        total: order.total,
+        paymentMethod: order.paymentMethod,
+      }),
+    ]);
 
     return NextResponse.json({
       order,
       emailSent: emailRes.sent,
+      smsSent: smsRes.sent,
       ...(emailRes.sent ? {} : { emailNotice: emailRes.reason }),
+      ...(smsRes.sent ? {} : { smsNotice: smsRes.reason }),
     }, { status: 201 });
   } catch (err) {
     return NextResponse.json(
