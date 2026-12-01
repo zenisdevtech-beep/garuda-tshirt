@@ -84,8 +84,8 @@ export default function AboutPage() {
       </section>
 
       {/* Stats */}
-      <section className="bg-garud-teal-deep py-16 grain text-garud-cream">
-        <div className="max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <section className="bg-garud-teal-deep py-14 sm:py-16 grain text-garud-cream">
+        <div className="max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
             { num: '2024', label: 'Founded' },
             { num: '10,000+', label: 'Warriors' },
@@ -93,8 +93,8 @@ export default function AboutPage() {
             { num: '4.9★', label: 'Avg Rating' },
           ].map((stat, i) => (
             <div key={i}>
-              <p className="font-display text-4xl md:text-5xl text-garud-cream tracking-widest mb-2 font-bold">{stat.num}</p>
-              <p className="text-garud-cream/65 text-[10px] tracking-ultra uppercase">{stat.label}</p>
+              <p className="font-display text-3xl sm:text-4xl md:text-5xl text-garud-cream tracking-wider sm:tracking-widest mb-2 font-bold">{stat.num}</p>
+              <p className="text-garud-cream/65 text-[10px] tracking-[0.2em] sm:tracking-ultra uppercase">{stat.label}</p>
             </div>
           ))}
         </div>

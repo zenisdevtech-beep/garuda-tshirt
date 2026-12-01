@@ -109,15 +109,15 @@ export default function Hero() {
         transition={{ duration: 0.8, delay: 0.6 }}
         className="relative z-10 bg-garud-cream border-t border-garud-cream-border"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-16 py-4 grid grid-cols-3 gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 py-4 grid grid-cols-3 gap-2 sm:gap-4">
           {[
             { num: '10,000+', label: 'Warriors' },
             { num: '50+', label: 'Styles' },
             { num: '4.9★', label: 'Avg Rating' },
           ].map((stat, i) => (
             <div key={i} className={`text-center ${i > 0 ? 'border-l border-garud-cream-border' : ''}`}>
-              <p className="font-display text-xl md:text-2xl text-garud-teal tracking-widest font-bold">{stat.num}</p>
-              <p className="text-[10px] text-garud-muted tracking-ultra uppercase font-medium">{stat.label}</p>
+              <p className="font-display text-lg sm:text-xl md:text-2xl text-garud-teal tracking-wider sm:tracking-widest font-bold">{stat.num}</p>
+              <p className="text-[9px] sm:text-[10px] text-garud-muted tracking-[0.14em] sm:tracking-ultra uppercase font-medium">{stat.label}</p>
             </div>
           ))}
         </div>

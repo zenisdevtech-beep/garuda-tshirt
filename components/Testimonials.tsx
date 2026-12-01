@@ -60,26 +60,26 @@ export default function Testimonials() {
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
+          className="mb-10 sm:mb-12 text-center"
         >
-          <p className="text-garud-teal text-xs tracking-mega uppercase font-semibold mb-3">Social Proof</p>
-          <h2 className="font-display text-4xl md:text-6xl tracking-widest text-garud-teal font-bold">THE WARRIORS SPEAK</h2>
+          <p className="text-garud-teal text-[11px] sm:text-xs tracking-[0.22em] sm:tracking-mega uppercase font-semibold mb-2 sm:mb-3">Social Proof</p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-6xl tracking-[0.12em] sm:tracking-widest text-garud-teal font-bold">THE WARRIORS SPEAK</h2>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="grid grid-cols-3 gap-4 mb-14"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-12 sm:mb-14"
         >
           {[
             { num: '10,000+', label: 'Warriors' },
             { num: '4.9/5', label: 'Avg Rating' },
             { num: '98%', label: 'Would Recommend' },
           ].map((stat, i) => (
-            <div key={i} className={`text-center py-6 border ${i === 1 ? 'border-garud-teal bg-garud-teal text-garud-cream' : 'border-garud-cream-border bg-garud-cream text-garud-teal'}`}>
-              <p className="font-display text-3xl md:text-4xl tracking-widest mb-1 font-bold">{stat.num}</p>
-              <p className={`text-[10px] tracking-ultra uppercase font-semibold ${i === 1 ? 'text-garud-cream/70' : 'text-garud-muted'}`}>{stat.label}</p>
+            <div key={i} className={`text-center px-4 py-5 sm:py-6 border ${i === 1 ? 'border-garud-teal bg-garud-teal text-garud-cream' : 'border-garud-cream-border bg-garud-cream text-garud-teal'}`}>
+              <p className="font-display text-2xl sm:text-3xl md:text-4xl tracking-wider sm:tracking-widest mb-1 font-bold">{stat.num}</p>
+              <p className={`text-[10px] tracking-[0.18em] sm:tracking-ultra uppercase font-semibold ${i === 1 ? 'text-garud-cream/70' : 'text-garud-muted'}`}>{stat.label}</p>
             </div>
           ))}
         </motion.div>
