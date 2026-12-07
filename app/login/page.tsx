@@ -79,7 +79,12 @@ export default function LoginPage() {
       }
       await refreshAuth();
       await refreshCart();
-      router.push('/account');
+      const redirectParam = new URLSearchParams(window.location.search).get('redirect');
+      const safeRedirect =
+        redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')
+          ? redirectParam
+          : '/account';
+      router.push(safeRedirect);
     } catch {
       setError('Network error. Please try again.');
       setLoading(false);

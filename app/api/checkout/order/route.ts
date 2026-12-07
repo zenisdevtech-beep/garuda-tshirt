@@ -49,8 +49,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid checkout fields' }, { status: 400 });
     }
 
-    const sessionId = await getOrCreateCartSessionId();
     const user = await getSessionUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: 'Login required to complete your order. Please sign in to continue.' },
+        { status: 401 }
+      );
+    }
+
+    const sessionId = await getOrCreateCartSessionId();
     const cart = await calculateServerCart(sessionId, parsed.data.couponCode);
 
     if (!cart.codEnabled) {
@@ -97,7 +104,7 @@ export async function POST(req: NextRequest) {
       const created = await tx.order.create({
         data: {
           orderNumber,
-          userId: user?.id ?? null,
+          userId: user.id,
           customerName: sanitizeText(parsed.data.customerName),
           customerEmail: parsed.data.customerEmail.trim().toLowerCase(),
           customerPhone: sanitizeText(parsed.data.customerPhone),

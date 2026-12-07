@@ -17,16 +17,16 @@ export async function GET(
     }
 
     const user = await getSessionUser();
-    const emailParam = req.nextUrl.searchParams.get('email')?.trim().toLowerCase();
+    if (!user) {
+      return NextResponse.json({ error: 'Please log in to view this order' }, { status: 401 });
+    }
 
     const isOwner =
-      user &&
-      (user.role === 'ADMIN' ||
-        order.userId === user.id ||
-        order.customerEmail.toLowerCase() === user.email.toLowerCase());
-    const matchesGuestEmail = Boolean(emailParam && order.customerEmail.toLowerCase() === emailParam);
+      user.role === 'ADMIN' ||
+      order.userId === user.id ||
+      order.customerEmail.toLowerCase() === user.email.toLowerCase();
 
-    if (!isOwner && !matchesGuestEmail) {
+    if (!isOwner) {
       return NextResponse.json({ error: 'Unauthorized to view this order' }, { status: 403 });
     }
 

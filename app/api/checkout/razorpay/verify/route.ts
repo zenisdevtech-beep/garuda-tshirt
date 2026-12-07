@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { getOrCreateCartSessionId } from '@/lib/auth';
+import { getOrCreateCartSessionId, getSessionUser } from '@/lib/auth';
 import { verifyRazorpayPaymentSignature, isRazorpayConfigured } from '@/lib/razorpay';
 import { verifyOrigin } from '@/lib/security';
 import { sendOrderConfirmationEmail, sendAdminNewOrderEmail } from '@/lib/email';
@@ -19,6 +19,11 @@ export async function POST(req: NextRequest) {
   }
   if (!isRazorpayConfigured()) {
     return NextResponse.json({ error: 'Razorpay is not configured.' }, { status: 503 });
+  }
+
+  const user = await getSessionUser();
+  if (!user) {
+    return NextResponse.json({ error: 'Login required to verify payment.' }, { status: 401 });
   }
 
   try {
@@ -49,6 +54,13 @@ export async function POST(req: NextRequest) {
     });
     if (!existingOrder) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+    }
+    if (
+      user.role !== 'ADMIN' &&
+      existingOrder.userId !== user.id &&
+      existingOrder.customerEmail.toLowerCase() !== user.email.toLowerCase()
+    ) {
+      return NextResponse.json({ error: 'Unauthorized to verify this order' }, { status: 403 });
     }
 
     // Idempotency guard against duplicate callbacks

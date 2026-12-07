@@ -18,7 +18,7 @@ declare global {
 export default function CheckoutPage() {
   const router = useRouter();
   const { state, refreshCart, applyCoupon } = useCart();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
 
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
@@ -119,7 +119,47 @@ export default function CheckoutPage() {
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
-    if (state.items.length === 0) {
+    if (authLoading) {
+    return (
+      <div className="min-h-screen bg-transparent flex items-center justify-center px-6 py-24 text-garud-teal">
+        Loading checkout...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-transparent flex flex-col items-center justify-center px-6 py-24 text-center">
+        <div className="max-w-md w-full bg-[#FFFDF5] border border-garud-cream-border shadow-[0_14px_40px_rgba(11,70,84,0.10)] p-8">
+          <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-garud-teal/10 flex items-center justify-center text-garud-teal">
+            <Lock size={22} />
+          </div>
+          <p className="text-garud-ochre text-[10px] tracking-[0.35em] uppercase font-bold mb-2">
+            Account Required
+          </p>
+          <h1 className="font-display text-2xl sm:text-3xl tracking-widest text-garud-teal font-bold mb-3">
+            LOGIN REQUIRED TO COMPLETE PAYMENT
+          </h1>
+          <p className="text-garud-muted text-sm mb-6">
+            Please sign in or create an account so your order is linked to your profile and you can track it anytime from My Account.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="/login?redirect=/checkout" className="btn-teal text-center">
+              Sign In to Checkout
+            </Link>
+            <Link
+              href="/register"
+              className="px-5 py-3 border border-garud-teal text-garud-teal text-xs font-semibold tracking-ultra uppercase hover:bg-garud-teal/5 transition-colors text-center"
+            >
+              Create Account
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (state.items.length === 0) {
       setErrorMsg('Your cart is empty.');
       return;
     }
@@ -213,6 +253,46 @@ export default function CheckoutPage() {
       setSubmitting(false);
     }
   };
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-transparent flex items-center justify-center px-6 py-24 text-garud-teal">
+        Loading checkout...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-transparent flex flex-col items-center justify-center px-6 py-24 text-center">
+        <div className="max-w-md w-full bg-[#FFFDF5] border border-garud-cream-border shadow-[0_14px_40px_rgba(11,70,84,0.10)] p-8">
+          <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-garud-teal/10 flex items-center justify-center text-garud-teal">
+            <Lock size={22} />
+          </div>
+          <p className="text-garud-ochre text-[10px] tracking-[0.35em] uppercase font-bold mb-2">
+            Account Required
+          </p>
+          <h1 className="font-display text-2xl sm:text-3xl tracking-widest text-garud-teal font-bold mb-3">
+            LOGIN REQUIRED TO COMPLETE PAYMENT
+          </h1>
+          <p className="text-garud-muted text-sm mb-6">
+            Please sign in or create an account so your order is linked to your profile and you can track it anytime from My Account.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="/login?redirect=/checkout" className="btn-teal text-center">
+              Sign In to Checkout
+            </Link>
+            <Link
+              href="/register"
+              className="px-5 py-3 border border-garud-teal text-garud-teal text-xs font-semibold tracking-ultra uppercase hover:bg-garud-teal/5 transition-colors text-center"
+            >
+              Create Account
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (state.items.length === 0) {
     return (
