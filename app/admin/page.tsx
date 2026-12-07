@@ -313,7 +313,7 @@ export default function AdminDashboardPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
             <p className="text-garud-teal text-xs tracking-mega uppercase font-semibold">Store Control Center</p>
-            <h1 className="font-display text-4xl tracking-widest text-garud-teal font-bold">GARUD ADMIN</h1>
+            <h1 className="font-display text-4xl tracking-widest text-garud-teal font-bold">GARUDA ADMIN</h1>
           </div>
           <div className="flex items-center gap-3">
             {notice && (
@@ -494,7 +494,7 @@ export default function AdminDashboardPage() {
                     required
                     value={pName}
                     onChange={e => setPName(e.target.value)}
-                    placeholder="e.g. Garud Mythic Oversized Tee"
+                    placeholder="e.g. Garuda Mythic Oversized Tee"
                     className="w-full bg-white border border-garud-cream-border px-3.5 py-2.5 text-sm text-garud-ink outline-none focus:border-garud-teal focus:ring-2 focus:ring-garud-teal/15 transition-all"
                   />
                 </div>
@@ -798,7 +798,7 @@ export default function AdminDashboardPage() {
                   <tr key={c.id}>
                     <td className="py-3 font-semibold text-garud-teal">{c.name}</td>
                     <td className="py-3">{c.email}</td>
-                    <td className="py-3">{c.phone || '—'}</td>
+                    <td className="py-3">{c.phone || '-'}</td>
                     <td className="py-3 font-bold">{c._count.orders}</td>
                     <td className="py-3">{new Date(c.createdAt).toLocaleDateString('en-IN')}</td>
                   </tr>
@@ -913,7 +913,7 @@ export default function AdminDashboardPage() {
               <div className="max-h-48 overflow-y-auto space-y-2 text-xs">
                 {content.contacts.map(m => (
                   <div key={m.id} className="bg-garud-cream p-3 border border-garud-cream-border">
-                    <p className="font-bold text-garud-teal">{m.subject} — {m.name} ({m.email})</p>
+                    <p className="font-bold text-garud-teal">{m.subject} - {m.name} ({m.email})</p>
                     <p className="text-garud-ink/80 mt-1">{m.message}</p>
                   </div>
                 ))}

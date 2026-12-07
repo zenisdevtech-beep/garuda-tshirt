@@ -6,8 +6,8 @@ import Newsletter from '@/components/Newsletter';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Collections — GARUD',
-  description: 'Explore curated Garud collections — Warriors, Heritage, Street, Outerwear, and Accessories.',
+  title: 'Collections - GARUDA',
+  description: 'Explore curated Garuda collections - Warriors, Heritage, Street, Outerwear, and Accessories.',
 };
 
 export default async function CollectionsPage() {
@@ -24,7 +24,7 @@ export default async function CollectionsPage() {
       title: 'THE WARRIORS DROP',
       subtitle: '220–260 GSM Heavyweight Tees',
       description:
-        'Signature oversized silhouettes featuring mythological Garud iconography, Devanagari typography, and enzyme-washed finishes built for daily armour.',
+        'Signature oversized silhouettes featuring mythological Garuda iconography, Devanagari typography, and enzyme-washed finishes built for daily armour.',
       image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=1200&q=85&fit=crop',
       href: '/shop?category=tshirts',
       count: countMap.get('tshirts') ?? 0,
@@ -57,7 +57,7 @@ export default async function CollectionsPage() {
       title: 'SOVEREIGN OUTERWEAR',
       subtitle: 'Limited Edition Bombers & Jackets',
       description:
-        'Statement outerwear finished with custom Garud hardware, heavyweight twill, and back embroidery.',
+        'Statement outerwear finished with custom Garuda hardware, heavyweight twill, and back embroidery.',
       image: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=1200&q=85&fit=crop',
       href: '/shop?category=jackets',
       count: countMap.get('jackets') ?? 0,
@@ -68,7 +68,7 @@ export default async function CollectionsPage() {
       title: 'RELICS & GEAR',
       subtitle: 'Structured Headwear & Essentials',
       description:
-        'Structured 6-panel caps and everyday streetwear headwear finished with signature Garud embroidery.',
+        'Structured 6-panel caps and everyday streetwear headwear finished with signature Garuda embroidery.',
       image: 'https://images.unsplash.com/photo-1521369909029-2afed882baee?w=1200&q=85&fit=crop',
       href: '/shop?category=accessories',
       count: countMap.get('accessories') ?? 0,
@@ -89,7 +89,7 @@ export default async function CollectionsPage() {
             </h1>
           </div>
           <p className="text-garud-cream/70 text-sm max-w-md leading-relaxed">
-            Five distinct chapters of mythic Indian streetwear — each crafted around heavyweight textiles, architectural silhouettes, and timeless symbolism.
+            Five distinct chapters of mythic Indian streetwear - each crafted around heavyweight textiles, architectural silhouettes, and timeless symbolism.
           </p>
         </div>
       </section>

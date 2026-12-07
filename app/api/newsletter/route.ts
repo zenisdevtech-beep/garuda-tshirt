@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       create: { email },
     });
 
-    return NextResponse.json({ message: 'Subscribed to GARUD Warriors Circle.' }, { status: 201 });
+    return NextResponse.json({ message: 'Subscribed to GARUDA Warriors Circle.' }, { status: 201 });
   } catch {
     return NextResponse.json({ error: 'Subscription failed' }, { status: 500 });
   }

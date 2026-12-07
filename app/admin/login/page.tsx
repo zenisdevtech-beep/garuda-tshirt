@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
           <ShieldCheck size={15} /> Restricted Portal
         </div>
         <h1 className="font-display text-4xl tracking-widest text-garud-cream font-bold mb-2">ADMIN SIGN IN</h1>
-        <p className="text-xs text-garud-cream/65 mb-6">Authorized GARUD store administrators only.</p>
+        <p className="text-xs text-garud-cream/65 mb-6">Authorized GARUDA store administrators only.</p>
 
         {error && (
           <p className="bg-red-950/60 border border-red-400/50 text-red-200 text-xs p-3 mb-4">

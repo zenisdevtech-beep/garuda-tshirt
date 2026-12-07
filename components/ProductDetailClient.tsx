@@ -583,7 +583,7 @@ export default function ProductDetailClient({ product, initialReviews, related }
         <div className="fixed inset-0 z-50 bg-garud-teal-deep/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-garud-cream border border-garud-cream-border max-w-lg w-full p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-2xl tracking-widest text-garud-teal font-bold">GARUD SIZE GUIDE (INCHES)</h3>
+              <h3 className="font-display text-2xl tracking-widest text-garud-teal font-bold">GARUDA SIZE GUIDE (INCHES)</h3>
               <button onClick={() => setSizeGuideOpen(false)} className="text-garud-muted hover:text-garud-teal">
                 <X size={20} />
               </button>

@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Size Guide — GARUD',
-  description: 'GARUD streetwear sizing chart in inches for T-Shirts, Hoodies, and Joggers.',
+  title: 'Size Guide - GARUDA',
+  description: 'GARUDA streetwear sizing chart in inches for T-Shirts, Hoodies, and Joggers.',
 };
 
 export default function SizeGuidePage() {

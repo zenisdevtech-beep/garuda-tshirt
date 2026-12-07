@@ -42,7 +42,7 @@ export default function NewArrivalsPage() {
               NEW ARRIVALS
             </h1>
             <p className="text-garud-cream/70 text-sm mt-3">
-              {items.length} fresh silhouettes from the latest Garud drop.
+              {items.length} fresh silhouettes from the latest Garuda drop.
             </p>
           </div>
           <Link href="/collections" className="btn-outline-cream text-center self-start md:self-auto">

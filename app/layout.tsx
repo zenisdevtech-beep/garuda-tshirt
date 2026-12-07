@@ -23,12 +23,12 @@ const cinzel = Cinzel({
 });
 
 export const metadata: Metadata = {
-  title: 'GARUD — Mythic Indian Streetwear',
+  title: 'GARUDA - Mythic Indian Streetwear',
   description:
-    'Born from myth. Worn by warriors. Garud is India\'s premium heritage streetwear brand inspired by the divine eagle.',
+    'Born from myth. Worn by warriors. Garuda is India\'s premium heritage streetwear brand inspired by the divine eagle.',
   keywords: 'garud, indian streetwear, premium clothing, warrior wear, indian fashion, oversized tees, hoodies',
   openGraph: {
-    title: 'GARUD — Mythic Indian Streetwear',
+    title: 'GARUDA - Mythic Indian Streetwear',
     description: 'Born from myth. Worn by warriors.',
     type: 'website',
   },

@@ -208,7 +208,7 @@ export default function CheckoutPage() {
         key: initData.keyId,
         amount: initData.amount,
         currency: initData.currency,
-        name: 'GARUD',
+        name: 'GARUDA',
         description: `Order ${initData.orderNumber}`,
         order_id: initData.razorpayOrderId,
         prefill: {

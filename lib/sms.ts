@@ -118,7 +118,7 @@ export async function sendOrderConfirmationSms(order: {
 }) {
   return sendSms({
     to: order.customerPhone,
-    message: `GARUD: Order ${order.orderNumber} confirmed! Total: Rs.${order.total} (${order.paymentMethod} - ${order.paymentStatus}). Thank you for shopping with GARUD.`,
+    message: `GARUDA: Order ${order.orderNumber} confirmed! Total: Rs.${order.total} (${order.paymentMethod} - ${order.paymentStatus}). Thank you for shopping with GARUDA.`,
   });
 }
 
@@ -131,7 +131,7 @@ export async function sendOrderStatusSms(order: {
   const tracking = order.awbCode ? ` Tracking AWB: ${order.awbCode}.` : '';
   return sendSms({
     to: order.customerPhone,
-    message: `GARUD: Your order ${order.orderNumber} status is now ${order.orderStatus}.${tracking}`,
+    message: `GARUDA: Your order ${order.orderNumber} status is now ${order.orderStatus}.${tracking}`,
   });
 }
 
@@ -147,6 +147,6 @@ export async function sendAdminNewOrderSms(order: {
   }
   return sendSms({
     to: adminPhone,
-    message: `GARUD NEW ORDER: ${order.orderNumber} from ${order.customerName} for Rs.${order.total} (${order.paymentMethod}).`,
+    message: `GARUDA NEW ORDER: ${order.orderNumber} from ${order.customerName} for Rs.${order.total} (${order.paymentMethod}).`,
   });
 }

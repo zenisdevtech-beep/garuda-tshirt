@@ -5,11 +5,11 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const faqs = [
   {
-    q: 'What fabric GSM does GARUD use?',
+    q: 'What fabric GSM does GARUDA use?',
     a: 'Our oversized tees are crafted from 220–260 GSM 100% combed cotton, and our hoodies range from 350–450 GSM French terry and fleece for structured drape and durability.',
   },
   {
-    q: 'How do GARUD sizes fit?',
+    q: 'How do GARUDA sizes fit?',
     a: 'All tees and hoodies feature a relaxed, slightly oversized streetwear cut. If you prefer a closer tailored fit, we recommend sizing down one size.',
   },
   {

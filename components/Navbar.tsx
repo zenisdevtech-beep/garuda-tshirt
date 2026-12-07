@@ -88,19 +88,19 @@ export default function Navbar() {
             <Link
               href="/"
               className="flex items-center gap-2.5 group focus:outline-none"
-              aria-label="Garud Home"
+              aria-label="Garuda Home"
             >
               <div className="relative h-12 w-14 flex-shrink-0">
                 <Image
                   src="/images/garud-logo.png"
-                  alt="Garud Logo"
+                  alt="Garuda Logo"
                   fill
                   className="object-contain transition-transform duration-300 group-hover:scale-105"
                   priority
                 />
               </div>
               <span className="font-display text-2xl tracking-[0.22em] text-garud-teal font-bold hidden sm:inline">
-                GARUD
+                GARUDA
               </span>
             </Link>
           </div>
@@ -204,7 +204,7 @@ export default function Navbar() {
         <div className="fixed inset-0 z-50 bg-garud-teal-deep/75 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
           <div className="bg-garud-cream border border-garud-cream-border w-full max-w-2xl shadow-2xl p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="font-display text-xl tracking-widest text-garud-teal font-bold">SEARCH GARUD</span>
+              <span className="font-display text-xl tracking-widest text-garud-teal font-bold">SEARCH GARUDA</span>
               <button onClick={() => setSearchOpen(false)} className="text-garud-muted hover:text-garud-teal">
                 <X size={20} />
               </button>
@@ -258,9 +258,9 @@ export default function Navbar() {
           <div className="flex justify-between items-center px-6 h-[72px] border-b border-garud-cream-border">
             <div className="flex items-center gap-2">
               <div className="relative h-11 w-14">
-                <Image src="/images/garud-logo.png" alt="Garud Logo" fill className="object-contain" />
+                <Image src="/images/garud-logo.png" alt="Garuda Logo" fill className="object-contain" />
               </div>
-              <span className="font-display text-xl tracking-[0.22em] text-garud-teal font-bold">GARUD</span>
+              <span className="font-display text-xl tracking-[0.22em] text-garud-teal font-bold">GARUDA</span>
             </div>
             <button onClick={() => setMenuOpen(false)} className="text-garud-teal hover:text-garud-teal-light transition-colors">
               <X size={24} />

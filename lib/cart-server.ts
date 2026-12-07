@@ -5,7 +5,7 @@ export async function getStoreConfig() {
   const rows = await prisma.storeSetting.findMany();
   const map = new Map(rows.map(r => [r.key, r.value]));
   return {
-    storeName: map.get('storeName') || 'GARUD',
+    storeName: map.get('storeName') || 'GARUDA',
     freeShippingThreshold: Number(map.get('freeShippingThreshold') ?? 999),
     standardShippingFee: Number(map.get('standardShippingFee') ?? 99),
     codEnabled: map.get('codEnabled') !== 'false',

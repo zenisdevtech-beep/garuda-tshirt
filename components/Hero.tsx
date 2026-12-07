@@ -77,7 +77,7 @@ export default function Hero() {
               <div className="relative w-full h-full">
                 <Image
                   src="/images/garud-logo-cream.png"
-                  alt="Garud Mythic Emblem"
+                  alt="Garuda Mythic Emblem"
                   fill
                   className="object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
                   priority

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 
 const fallbackMessages = [
   'FREE SHIPPING ON ORDERS ABOVE ₹999',
-  'NEW DROP — THE WARRIORS COLLECTION IS HERE',
+  'NEW DROP - THE WARRIORS COLLECTION IS HERE',
   'USE CODE: GARUD10 FOR 10% OFF YOUR FIRST ORDER',
 ];
 

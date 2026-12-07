@@ -30,13 +30,13 @@ export default function BrandStory() {
             <div className="cream-line mb-8 w-16" />
 
             <p className="text-garud-cream/80 text-sm leading-relaxed mb-5">
-              Garud takes its name from the divine eagle of Hindu mythology — Vishnu&apos;s vehicle, the king of birds, the destroyer of serpents. Powerful, fearless, and free.
+              Garuda takes its name from the divine eagle of Hindu mythology - Vishnu&apos;s vehicle, the king of birds, the destroyer of serpents. Powerful, fearless, and free.
             </p>
             <p className="text-garud-cream/80 text-sm leading-relaxed mb-5">
               We believe clothing is not just fabric. It is identity. It is armour. It is a declaration to the world of who you are and what you stand for.
             </p>
             <p className="text-garud-cream/70 text-sm leading-relaxed mb-10">
-              Every piece in the Garud collection carries the spirit of the warrior — crafted with premium materials, designed with intention, made for those who refuse to be ordinary.
+              Every piece in the Garuda collection carries the spirit of the warrior - crafted with premium materials, designed with intention, made for those who refuse to be ordinary.
             </p>
 
             {/* Values */}
@@ -69,7 +69,7 @@ export default function BrandStory() {
             <div className="relative aspect-[4/5] overflow-hidden border border-garud-cream/20">
               <Image
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&fit=crop"
-                alt="Garud Brand Story"
+                alt="Garuda Brand Story"
                 fill
                 className="object-cover"
               />

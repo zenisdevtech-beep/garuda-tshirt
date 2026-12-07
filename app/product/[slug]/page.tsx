@@ -13,9 +13,9 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await prisma.product.findUnique({ where: { slug } });
-  if (!product) return { title: 'Product Not Found — GARUD' };
+  if (!product) return { title: 'Product Not Found - GARUDA' };
   return {
-    title: `${product.name} — GARUD`,
+    title: `${product.name} - GARUDA`,
     description: product.description,
   };
 }

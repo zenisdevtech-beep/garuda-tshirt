@@ -38,7 +38,7 @@ export default function Footer() {
               <div className="relative h-20 w-24">
                 <Image
                   src="/images/garud-logo-cream.png"
-                  alt="Garud Logo"
+                  alt="Garuda Logo"
                   fill
                   className="object-contain transition-transform duration-300 group-hover:scale-105"
                 />
@@ -72,7 +72,7 @@ export default function Footer() {
       <div className="border-t border-garud-cream/10">
         <div className="max-w-7xl mx-auto px-6 md:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="text-garud-cream/45 text-[10px] tracking-widest uppercase">
-            © 2024–2026 Garud. All rights reserved.
+            © 2024–2026 Garuda. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             {['Razorpay', 'UPI', 'Cards', 'COD'].map(method => (

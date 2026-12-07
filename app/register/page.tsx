@@ -44,7 +44,7 @@ export default function RegisterPage() {
         setOtpSent(true);
         setOtpNotice(
           data.devOtp
-            ? `${data.message} — Dev Code: ${data.devOtp}`
+            ? `${data.message} - Dev Code: ${data.devOtp}`
             : data.message
         );
       }

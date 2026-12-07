@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 const seedProducts = [
   {
     id: 'ts-001',
-    name: 'Garud Mythic Tee',
+    name: 'Garuda Mythic Tee',
     slug: 'garud-mythic-tee',
     price: 1499,
     category: 'tshirts',
@@ -16,7 +16,7 @@ const seedProducts = [
       'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80',
     ],
     description:
-      'The original Garud Mythic Tee. Heavyweight 240GSM cotton, oversized silhouette with the iconic Garud eagle chest print. Born from Indian mythology, made for the streets.',
+      'The original Garuda Mythic Tee. Heavyweight 240GSM cotton, oversized silhouette with the iconic Garuda eagle chest print. Born from Indian mythology, made for the streets.',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     colors: [{ name: 'Jet Black', hex: '#0A0A0A' }, { name: 'Charcoal', hex: '#3A3A3A' }],
     tags: ['bestseller', 'new'],
@@ -101,7 +101,7 @@ const seedProducts = [
       'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=800&q=80',
     ],
     description:
-      "Limited edition. Garud's outstretched wings span across this premium 260GSM heavyweight tee. Crafted for everyday comfort and bold presence.",
+      "Limited edition. Garuda's outstretched wings span across this premium 260GSM heavyweight tee. Crafted for everyday comfort and bold presence.",
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [{ name: 'Chalk White', hex: '#F5F0E8' }],
     tags: ['limited', 'sale', 'bestseller'],
@@ -154,7 +154,7 @@ const seedProducts = [
   },
   {
     id: 'hd-001',
-    name: 'Garud Heavyweight Hoodie',
+    name: 'Garuda Heavyweight Hoodie',
     slug: 'garud-heavyweight-hoodie',
     price: 2999,
     category: 'hoodies',
@@ -164,7 +164,7 @@ const seedProducts = [
       'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=800&q=80',
     ],
     description:
-      'The definitive Garud hoodie. 400GSM French terry cotton, oversized with kangaroo pocket and embroidered Garud eagle crest on chest. Built for warriors.',
+      'The definitive Garuda hoodie. 400GSM French terry cotton, oversized with kangaroo pocket and embroidered Garuda eagle crest on chest. Built for warriors.',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [{ name: 'Desert Clay', hex: '#B67B5B' }, { name: 'Jet Black', hex: '#0A0A0A' }],
     tags: ['bestseller', 'new'],
@@ -185,7 +185,7 @@ const seedProducts = [
       'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=800&q=80',
     ],
     description:
-      'Structured everyday overshirt with subtle Garud crest detailing. 320GSM breathable cotton blend, relaxed fit. Pairs effortlessly with joggers or denim.',
+      'Structured everyday overshirt with subtle Garuda crest detailing. 320GSM breathable cotton blend, relaxed fit. Pairs effortlessly with joggers or denim.',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'Ivory White', hex: '#F5F0E8' }],
     tags: ['new'],
@@ -196,7 +196,7 @@ const seedProducts = [
   },
   {
     id: 'jg-001',
-    name: 'Garud Track Trousers',
+    name: 'Garuda Track Trousers',
     slug: 'garud-track-trousers',
     price: 2199,
     category: 'joggers',
@@ -206,7 +206,7 @@ const seedProducts = [
       'https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=800&q=80',
     ],
     description:
-      'Tailored heavyweight trousers with contrast Garud seam detailing. 320GSM cotton twill, structured straight-taper fit for street and studio.',
+      'Tailored heavyweight trousers with contrast Garuda seam detailing. 320GSM cotton twill, structured straight-taper fit for street and studio.',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [{ name: 'Deep Indigo', hex: '#1B2838' }, { name: 'Jet Black', hex: '#0A0A0A' }],
     tags: ['bestseller', 'new'],
@@ -217,7 +217,7 @@ const seedProducts = [
   },
   {
     id: 'jk-001',
-    name: 'Garud Bomber Jacket',
+    name: 'Garuda Bomber Jacket',
     slug: 'garud-bomber-jacket',
     price: 4999,
     category: 'jackets',
@@ -227,7 +227,7 @@ const seedProducts = [
       'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=800&q=80',
     ],
     description:
-      'The statement outerwear piece. Tailored jacket with Garud eagle embroidered on the back, custom metal zipper, ribbed cuffs, and internal pockets.',
+      'The statement outerwear piece. Tailored jacket with Garuda eagle embroidered on the back, custom metal zipper, ribbed cuffs, and internal pockets.',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [{ name: 'Jet Black', hex: '#0A0A0A' }, { name: 'Olive', hex: '#4B5320' }],
     tags: ['new', 'limited', 'bestseller'],
@@ -238,7 +238,7 @@ const seedProducts = [
   },
   {
     id: 'ac-001',
-    name: 'Garud Snapback Cap',
+    name: 'Garuda Snapback Cap',
     slug: 'garud-snapback-cap',
     price: 999,
     category: 'accessories',
@@ -248,7 +248,7 @@ const seedProducts = [
       'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80',
     ],
     description:
-      'Structured 6-panel cap with embroidered Garud eagle logo on the front panel and "GARUD" on the back strap. Adjustable, one size.',
+      'Structured 6-panel cap with embroidered Garuda eagle logo on the front panel and "GARUDA" on the back strap. Adjustable, one size.',
     sizes: ['One Size'],
     colors: [{ name: 'Jet Black', hex: '#0A0A0A' }],
     tags: ['bestseller', 'new'],
@@ -269,7 +269,7 @@ const seedProducts = [
       'https://images.unsplash.com/photo-1521369909029-2afed882baee?w=800&q=80',
     ],
     description:
-      'Unstructured dad cap with tonal Garud embroidery. Curved brim, adjustable strap. Minimal and clean for the daily warrior.',
+      'Unstructured dad cap with tonal Garuda embroidery. Curved brim, adjustable strap. Minimal and clean for the daily warrior.',
     sizes: ['One Size'],
     colors: [{ name: 'Midnight Black', hex: '#0A0A0A' }],
     tags: ['new'],
@@ -289,7 +289,7 @@ async function main() {
     where: { email: adminEmail },
     update: { role: 'ADMIN' },
     create: {
-      name: 'GARUD Admin',
+      name: 'GARUDA Admin',
       email: adminEmail,
       phone: '+91 9876543210',
       passwordHash: adminHash,
@@ -349,7 +349,7 @@ async function main() {
     update: {},
     create: {
       code: 'GARUD10',
-      description: '10% off your first GARUD order',
+      description: '10% off your first GARUDA order',
       discountType: 'PERCENT',
       discountValue: 10,
       minOrder: 499,
@@ -374,7 +374,7 @@ async function main() {
     await prisma.announcement.createMany({
       data: [
         { text: 'FREE SHIPPING ON ORDERS ABOVE ₹999', isActive: true, sortOrder: 1 },
-        { text: 'NEW DROP — THE WARRIORS COLLECTION IS HERE', isActive: true, sortOrder: 2 },
+        { text: 'NEW DROP - THE WARRIORS COLLECTION IS HERE', isActive: true, sortOrder: 2 },
         { text: 'USE CODE: GARUD10 FOR 10% OFF YOUR FIRST ORDER', isActive: true, sortOrder: 3 },
       ],
     });
@@ -388,20 +388,20 @@ async function main() {
           location: 'Mumbai',
           rating: 5,
           text: 'The quality is insane. The 240GSM fabric is thick, the print is crisp, and the oversized fit is spot on.',
-          product: 'Garud Mythic Tee',
+          product: 'Garuda Mythic Tee',
         },
         {
           name: 'Rahul Verma',
           location: 'Delhi',
           rating: 5,
           text: 'Finally an Indian streetwear brand with real heavyweight 400GSM hoodies. Fast delivery and premium packaging.',
-          product: 'Garud Heavyweight Hoodie',
+          product: 'Garuda Heavyweight Hoodie',
         },
         {
           name: 'Vikram Singh',
           location: 'Bangalore',
           rating: 5,
-          text: 'The cultural identity in the design is what sets Garud apart. Worn it everywhere and gets compliments daily.',
+          text: 'The cultural identity in the design is what sets Garuda apart. Worn it everywhere and gets compliments daily.',
           product: 'Divine Wings Tee',
         },
       ],
@@ -409,7 +409,7 @@ async function main() {
   }
 
   const defaultSettings = [
-    { key: 'storeName', value: 'GARUD' },
+    { key: 'storeName', value: 'GARUDA' },
     { key: 'freeShippingThreshold', value: '999' },
     { key: 'standardShippingFee', value: '99' },
     { key: 'codEnabled', value: 'true' },

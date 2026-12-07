@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     const businessEmail = process.env.BUSINESS_CONTACT_EMAIL || 'support@garudwear.in';
     const emailRes = await sendEmail({
       to: businessEmail,
-      subject: `[GARUD Contact] ${saved.subject}`,
+      subject: `[GARUDA Contact] ${saved.subject}`,
       html: `<p><strong>From:</strong> ${saved.name} (${saved.email})</p><p>${saved.message}</p>`,
     });
 

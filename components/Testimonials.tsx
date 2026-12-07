@@ -19,20 +19,20 @@ const fallbackTestimonials: TestimonialItem[] = [
     location: 'Mumbai',
     rating: 5,
     text: 'The quality is insane. The 240GSM fabric is thick, the print is crisp, and the oversized fit is spot on.',
-    product: 'Garud Mythic Tee',
+    product: 'Garuda Mythic Tee',
   },
   {
     name: 'Rahul Verma',
     location: 'Delhi',
     rating: 5,
     text: 'Finally an Indian streetwear brand with real heavyweight 400GSM hoodies. Fast delivery and premium packaging.',
-    product: 'Garud Heavyweight Hoodie',
+    product: 'Garuda Heavyweight Hoodie',
   },
   {
     name: 'Vikram Singh',
     location: 'Bangalore',
     rating: 5,
-    text: 'The cultural identity in the design is what sets Garud apart. Worn it everywhere and gets compliments daily.',
+    text: 'The cultural identity in the design is what sets Garuda apart. Worn it everywhere and gets compliments daily.',
     product: 'Divine Wings Tee',
   },
 ];

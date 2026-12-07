@@ -28,7 +28,7 @@ export async function sendEmail(params: {
     });
 
     await transporter.sendMail({
-      from: process.env.SMTP_FROM || 'GARUD <orders@garudwear.in>',
+      from: process.env.SMTP_FROM || 'GARUDA <orders@garudwear.in>',
       to: params.to,
       subject: params.subject,
       html: params.html,
@@ -47,10 +47,10 @@ export async function sendOtpEmail(email: string, code: string, purpose: 'SIGNUP
   const action = purpose === 'SIGNUP' ? 'Complete Your Registration' : 'Verify Your Sign In';
   return sendEmail({
     to: email,
-    subject: `GARUD Verification Code: ${code}`,
+    subject: `GARUDA Verification Code: ${code}`,
     html: `
       <div style="font-family:sans-serif;background:#FBF4D8;color:#0B4654;padding:32px;max-width:600px;margin:auto;border:1px solid #DFD1A0;">
-        <h1 style="letter-spacing:4px;margin-bottom:8px;">GARUD</h1>
+        <h1 style="letter-spacing:4px;margin-bottom:8px;">GARUDA</h1>
         <h2 style="margin-top:0;">${action}</h2>
         <p>Use the 4-digit verification code below (valid for 10 minutes):</p>
         <div style="background:#0B4654;color:#FBF4D8;font-size:28px;font-weight:bold;letter-spacing:10px;padding:16px 24px;display:inline-block;margin:16px 0;">
@@ -72,10 +72,10 @@ export async function sendOrderConfirmationEmail(order: {
 }) {
   return sendEmail({
     to: order.customerEmail,
-    subject: `GARUD Order Confirmed — ${order.orderNumber}`,
+    subject: `GARUDA Order Confirmed - ${order.orderNumber}`,
     html: `
       <div style="font-family:sans-serif;background:#FBF4D8;color:#0B4654;padding:32px;max-width:600px;margin:auto;border:1px solid #DFD1A0;">
-        <h1 style="letter-spacing:4px;">GARUD</h1>
+        <h1 style="letter-spacing:4px;">GARUDA</h1>
         <h2>Order Confirmed: ${order.orderNumber}</h2>
         <p>Hello ${order.customerName},</p>
         <p>Thank you for your order. Payment method: <strong>${order.paymentMethod}</strong> (Status: <strong>${order.paymentStatus}</strong>).</p>
@@ -96,29 +96,29 @@ export async function sendOrderStatusEmail(order: {
 }) {
   const statusMessages: Record<string, { title: string; body: string }> = {
     SHIPPED: {
-      title: `Your GARUD Order ${order.orderNumber} Has Shipped`,
+      title: `Your GARUDA Order ${order.orderNumber} Has Shipped`,
       body: 'Your gear is on the way!',
     },
     OUT_FOR_DELIVERY: {
-      title: `Out for Delivery — ${order.orderNumber}`,
-      body: 'Your GARUD order is out for delivery today. Please keep your phone available.',
+      title: `Out for Delivery - ${order.orderNumber}`,
+      body: 'Your GARUDA order is out for delivery today. Please keep your phone available.',
     },
     DELIVERED: {
-      title: `Delivered — GARUD Order ${order.orderNumber}`,
-      body: 'Your GARUD order has been delivered. Welcome to the tribe!',
+      title: `Delivered - GARUDA Order ${order.orderNumber}`,
+      body: 'Your GARUDA order has been delivered. Welcome to the tribe!',
     },
     CANCELLED: {
-      title: `Order Cancelled — ${order.orderNumber}`,
+      title: `Order Cancelled - ${order.orderNumber}`,
       body: 'Your order has been cancelled. Any applicable refund will be processed shortly.',
     },
     REFUNDED: {
-      title: `Refund Processed — ${order.orderNumber}`,
+      title: `Refund Processed - ${order.orderNumber}`,
       body: 'Your refund for this order has been processed.',
     },
   };
 
   const info = statusMessages[order.orderStatus] || {
-    title: `GARUD Order Update (${order.orderNumber}) — ${order.orderStatus}`,
+    title: `GARUDA Order Update (${order.orderNumber}) - ${order.orderStatus}`,
     body: `Your order status has been updated to <strong>${order.orderStatus}</strong>.`,
   };
 
@@ -127,7 +127,7 @@ export async function sendOrderStatusEmail(order: {
     subject: info.title,
     html: `
       <div style="font-family:sans-serif;background:#FBF4D8;color:#0B4654;padding:32px;max-width:600px;margin:auto;border:1px solid #DFD1A0;">
-        <h1 style="letter-spacing:4px;">GARUD</h1>
+        <h1 style="letter-spacing:4px;">GARUDA</h1>
         <h2>${info.title}</h2>
         <p>Hello ${order.customerName},</p>
         <p>${info.body}</p>
@@ -156,16 +156,16 @@ export async function sendAdminNewOrderEmail(order: {
   const itemsHtml = (order.items || [])
     .map(
       i =>
-        `<li>${i.productName} (${i.size}, ${i.color}) × ${i.quantity} — ₹${i.totalPrice.toLocaleString('en-IN')}</li>`
+        `<li>${i.productName} (${i.size}, ${i.color}) × ${i.quantity} - ₹${i.totalPrice.toLocaleString('en-IN')}</li>`
     )
     .join('');
 
   return sendEmail({
     to: businessEmail,
-    subject: `[GARUD New Order] ${order.orderNumber} — ₹${order.total.toLocaleString('en-IN')} (${order.paymentStatus})`,
+    subject: `[GARUDA New Order] ${order.orderNumber} - ₹${order.total.toLocaleString('en-IN')} (${order.paymentStatus})`,
     html: `
       <div style="font-family:sans-serif;background:#FBF4D8;color:#0B4654;padding:28px;max-width:600px;margin:auto;border:1px solid #DFD1A0;">
-        <h1 style="letter-spacing:4px;">GARUD ADMIN ALERT</h1>
+        <h1 style="letter-spacing:4px;">GARUDA ADMIN ALERT</h1>
         <h2>New Order Received: ${order.orderNumber}</h2>
         <p><strong>Customer:</strong> ${order.customerName}</p>
         <p><strong>Email:</strong> ${order.customerEmail}</p>
@@ -182,10 +182,10 @@ export async function sendAdminNewOrderEmail(order: {
 export async function sendPasswordResetEmail(email: string, resetUrl: string) {
   return sendEmail({
     to: email,
-    subject: 'GARUD — Password Reset Request',
+    subject: 'GARUDA - Password Reset Request',
     html: `
       <div style="font-family:sans-serif;background:#FBF4D8;color:#0B4654;padding:32px;max-width:600px;margin:auto;border:1px solid #DFD1A0;">
-        <h1 style="letter-spacing:4px;">GARUD</h1>
+        <h1 style="letter-spacing:4px;">GARUDA</h1>
         <h2>Reset Your Password</h2>
         <p>Click the link below to reset your password (valid for 1 hour):</p>
         <p><a href="${resetUrl}" style="background:#0B4654;color:#FBF4D8;padding:12px 24px;text-decoration:none;display:inline-block;">Reset Password</a></p>

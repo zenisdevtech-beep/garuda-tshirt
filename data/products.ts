@@ -21,7 +21,7 @@ export const products: Product[] = [
   // ── T-SHIRTS (7 unique) ───────────────────────────────────────
   {
     id: 'ts-001',
-    name: 'Garud Mythic Tee',
+    name: 'Garuda Mythic Tee',
     slug: 'garud-mythic-tee',
     price: 1499,
     category: 'tshirts',
@@ -31,7 +31,7 @@ export const products: Product[] = [
       'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80',
     ],
     description:
-      'The original Garud Mythic Tee. Heavyweight 240GSM cotton, oversized silhouette with the iconic Garud eagle chest print. Born from Indian mythology, made for the streets.',
+      'The original Garuda Mythic Tee. Heavyweight 240GSM cotton, oversized silhouette with the iconic Garuda eagle chest print. Born from Indian mythology, made for the streets.',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'Jet Black', hex: '#0A0A0A' },
@@ -125,7 +125,7 @@ export const products: Product[] = [
       'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=800&q=80',
     ],
     description:
-      "Limited edition. Garud's outstretched wings span across this premium 260GSM heavyweight tee. Crafted for everyday comfort and bold presence.",
+      "Limited edition. Garuda's outstretched wings span across this premium 260GSM heavyweight tee. Crafted for everyday comfort and bold presence.",
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [{ name: 'Chalk White', hex: '#F5F0E8' }],
     tags: ['limited', 'sale', 'bestseller'],
@@ -183,7 +183,7 @@ export const products: Product[] = [
   // ── HOODIES (2 unique) ────────────────────────────────────────
   {
     id: 'hd-001',
-    name: 'Garud Heavyweight Hoodie',
+    name: 'Garuda Heavyweight Hoodie',
     slug: 'garud-heavyweight-hoodie',
     price: 2999,
     category: 'hoodies',
@@ -193,7 +193,7 @@ export const products: Product[] = [
       'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=800&q=80',
     ],
     description:
-      'The definitive Garud hoodie. 400GSM French terry cotton, oversized with kangaroo pocket and embroidered Garud eagle crest on chest. Built for warriors.',
+      'The definitive Garuda hoodie. 400GSM French terry cotton, oversized with kangaroo pocket and embroidered Garuda eagle crest on chest. Built for warriors.',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'Desert Clay', hex: '#B67B5B' },
@@ -217,7 +217,7 @@ export const products: Product[] = [
       'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=800&q=80',
     ],
     description:
-      'Structured everyday overshirt with subtle Garud crest detailing. 320GSM breathable cotton blend, relaxed fit. Pairs effortlessly with joggers or denim.',
+      'Structured everyday overshirt with subtle Garuda crest detailing. 320GSM breathable cotton blend, relaxed fit. Pairs effortlessly with joggers or denim.',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'Ivory White', hex: '#F5F0E8' }],
     tags: ['new'],
@@ -230,7 +230,7 @@ export const products: Product[] = [
   // ── JOGGERS (1 unique) ────────────────────────────────────────
   {
     id: 'jg-001',
-    name: 'Garud Track Trousers',
+    name: 'Garuda Track Trousers',
     slug: 'garud-track-trousers',
     price: 2199,
     category: 'joggers',
@@ -240,7 +240,7 @@ export const products: Product[] = [
       'https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=800&q=80',
     ],
     description:
-      'Tailored heavyweight trousers with contrast Garud seam detailing. 320GSM cotton twill, structured straight-taper fit for street and studio.',
+      'Tailored heavyweight trousers with contrast Garuda seam detailing. 320GSM cotton twill, structured straight-taper fit for street and studio.',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'Deep Indigo', hex: '#1B2838' },
@@ -256,7 +256,7 @@ export const products: Product[] = [
   // ── JACKETS (1 unique) ────────────────────────────────────────
   {
     id: 'jk-001',
-    name: 'Garud Bomber Jacket',
+    name: 'Garuda Bomber Jacket',
     slug: 'garud-bomber-jacket',
     price: 4999,
     category: 'jackets',
@@ -266,7 +266,7 @@ export const products: Product[] = [
       'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=800&q=80',
     ],
     description:
-      'The statement outerwear piece. Tailored jacket with Garud eagle embroidered on the back, custom metal zipper, ribbed cuffs, and internal pockets.',
+      'The statement outerwear piece. Tailored jacket with Garuda eagle embroidered on the back, custom metal zipper, ribbed cuffs, and internal pockets.',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'Jet Black', hex: '#0A0A0A' },
@@ -282,7 +282,7 @@ export const products: Product[] = [
   // ── ACCESSORIES (2 unique) ────────────────────────────────────
   {
     id: 'ac-001',
-    name: 'Garud Snapback Cap',
+    name: 'Garuda Snapback Cap',
     slug: 'garud-snapback-cap',
     price: 999,
     category: 'accessories',
@@ -292,7 +292,7 @@ export const products: Product[] = [
       'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80',
     ],
     description:
-      'Structured 6-panel cap with embroidered Garud eagle logo on the front panel and "GARUD" on the back strap. Adjustable, one size.',
+      'Structured 6-panel cap with embroidered Garuda eagle logo on the front panel and "GARUDA" on the back strap. Adjustable, one size.',
     sizes: ['One Size'],
     colors: [{ name: 'Jet Black', hex: '#0A0A0A' }],
     tags: ['bestseller', 'new'],
@@ -313,7 +313,7 @@ export const products: Product[] = [
       'https://images.unsplash.com/photo-1521369909029-2afed882baee?w=800&q=80',
     ],
     description:
-      'Unstructured dad cap with tonal Garud embroidery. Curved brim, adjustable strap. Minimal and clean for the daily warrior.',
+      'Unstructured dad cap with tonal Garuda embroidery. Curved brim, adjustable strap. Minimal and clean for the daily warrior.',
     sizes: ['One Size'],
     colors: [{ name: 'Midnight Black', hex: '#0A0A0A' }],
     tags: ['new'],

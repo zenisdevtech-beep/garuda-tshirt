@@ -222,7 +222,7 @@ function AccountContent() {
                   <div className="text-xs text-garud-ink/80 space-y-1 mb-3">
                     {order.items.map(it => (
                       <p key={it.id}>
-                        {it.productName} ({it.size}, {it.color}) × {it.quantity} — ₹{it.totalPrice.toLocaleString('en-IN')}
+                        {it.productName} ({it.size}, {it.color}) × {it.quantity} - ₹{it.totalPrice.toLocaleString('en-IN')}
                       </p>
                     ))}
                   </div>

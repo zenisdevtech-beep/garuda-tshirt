@@ -5,7 +5,7 @@ import { products } from '../data/products.ts';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Seeding GARUD database...');
+  console.log('Seeding GARUDA database...');
 
   // 1. Admin & Demo Customer
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@garudwear.in';
@@ -16,7 +16,7 @@ async function main() {
     where: { email: adminEmail },
     update: { role: 'ADMIN' },
     create: {
-      name: 'GARUD Admin',
+      name: 'GARUDA Admin',
       email: adminEmail,
       phone: '+91 9876543210',
       passwordHash: adminHash,
@@ -81,7 +81,7 @@ async function main() {
     update: {},
     create: {
       code: 'GARUD10',
-      description: '10% off your first GARUD order',
+      description: '10% off your first GARUDA order',
       discountType: 'PERCENT',
       discountValue: 10,
       minOrder: 499,
@@ -108,7 +108,7 @@ async function main() {
     await prisma.announcement.createMany({
       data: [
         { text: 'FREE SHIPPING ON ORDERS ABOVE ₹999', isActive: true, sortOrder: 1 },
-        { text: 'NEW DROP — THE WARRIORS COLLECTION IS HERE', isActive: true, sortOrder: 2 },
+        { text: 'NEW DROP - THE WARRIORS COLLECTION IS HERE', isActive: true, sortOrder: 2 },
         { text: 'USE CODE: GARUD10 FOR 10% OFF YOUR FIRST ORDER', isActive: true, sortOrder: 3 },
       ],
     });
@@ -124,20 +124,20 @@ async function main() {
           location: 'Mumbai',
           rating: 5,
           text: 'The quality is insane. The 240GSM fabric is thick, the print is crisp, and the oversized fit is spot on.',
-          product: 'Garud Mythic Tee',
+          product: 'Garuda Mythic Tee',
         },
         {
           name: 'Rahul Verma',
           location: 'Delhi',
           rating: 5,
           text: 'Finally an Indian streetwear brand with real heavyweight 400GSM hoodies. Fast delivery and premium packaging.',
-          product: 'Garud Heavyweight Hoodie',
+          product: 'Garuda Heavyweight Hoodie',
         },
         {
           name: 'Vikram Singh',
           location: 'Bangalore',
           rating: 5,
-          text: 'The cultural identity in the design is what sets Garud apart. Worn it everywhere and gets compliments daily.',
+          text: 'The cultural identity in the design is what sets Garuda apart. Worn it everywhere and gets compliments daily.',
           product: 'Divine Wings Tee',
         },
       ],
@@ -146,7 +146,7 @@ async function main() {
 
   // 6. Store Settings
   const defaultSettings = [
-    { key: 'storeName', value: 'GARUD' },
+    { key: 'storeName', value: 'GARUDA' },
     { key: 'freeShippingThreshold', value: '999' },
     { key: 'standardShippingFee', value: '99' },
     { key: 'codEnabled', value: 'true' },

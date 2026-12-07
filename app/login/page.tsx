@@ -41,7 +41,7 @@ export default function LoginPage() {
         setOtpSent(true);
         setOtpNotice(
           data.devOtp
-            ? `${data.message} — Dev Code: ${data.devOtp}`
+            ? `${data.message} - Dev Code: ${data.devOtp}`
             : data.message
         );
       }

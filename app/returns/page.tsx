@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Returns & Exchanges — GARUD',
+  title: 'Returns & Exchanges - GARUDA',
 };
 
 export default function ReturnsPage() {

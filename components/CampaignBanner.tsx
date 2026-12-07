@@ -14,7 +14,7 @@ export default function CampaignBanner() {
       {/* BG Image */}
       <Image
         src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1920&q=80&fit=crop"
-        alt="Garud Campaign"
+        alt="Garuda Campaign"
         fill
         className="object-cover opacity-35 mix-blend-luminosity"
       />
