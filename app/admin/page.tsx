@@ -96,6 +96,7 @@ export default function AdminDashboardPage() {
   } | null>(null);
 
   const [notice, setNotice] = useState('');
+  const [trackingDrafts, setTrackingDrafts] = useState<Record<string, { courierName: string; awbCode: string }>>({});
 
   // Product Form State
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -683,7 +684,12 @@ export default function AdminDashboardPage() {
             {orders.length === 0 ? (
               <p className="text-sm text-garud-muted">No orders yet.</p>
             ) : (
-              orders.map(o => (
+              orders.map(o => {
+                const draft = trackingDrafts[o.id] ?? {
+                  courierName: o.courierName || '',
+                  awbCode: o.awbCode || '',
+                };
+                return (
                 <div key={o.id} className="bg-garud-cream-dark/50 border border-garud-cream-border p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
@@ -717,9 +723,54 @@ export default function AdminDashboardPage() {
                   <div className="text-xs text-garud-ink/80">
                     {o.items.map(it => `${it.productName} (${it.size}) × ${it.quantity}`).join(' · ')}
                   </div>
-                  {o.awbCode && <p className="text-xs text-garud-teal font-semibold">AWB: {o.awbCode}</p>}
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <input
+                      type="text"
+                      value={draft.courierName}
+                      onChange={e =>
+                        setTrackingDrafts(prev => ({
+                          ...prev,
+                          [o.id]: { ...draft, courierName: e.target.value },
+                        }))
+                      }
+                      placeholder="Courier Name (e.g. Delhivery, DTDC)"
+                      className="bg-garud-cream border border-garud-cream-border px-3 py-1.5 text-xs outline-none w-52"
+                    />
+                    <input
+                      type="text"
+                      value={draft.awbCode}
+                      onChange={e =>
+                        setTrackingDrafts(prev => ({
+                          ...prev,
+                          [o.id]: { ...draft, awbCode: e.target.value },
+                        }))
+                      }
+                      placeholder="AWB / Tracking Number"
+                      className="bg-garud-cream border border-garud-cream-border px-3 py-1.5 text-xs outline-none w-52"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleUpdateOrder(o.id, {
+                          courierName: draft.courierName.trim(),
+                          awbCode: draft.awbCode.trim(),
+                        })
+                      }
+                      className="border border-garud-teal text-garud-teal hover:bg-garud-teal hover:text-garud-cream px-3 py-1.5 text-xs font-semibold transition-colors"
+                    >
+                      Save Tracking
+                    </button>
+                  </div>
+                  {(o.awbCode || o.courierName) && (
+                    <p className="text-xs text-garud-teal font-semibold">
+                      {o.courierName ? `Courier: ${o.courierName}` : ''}
+                      {o.courierName && o.awbCode ? ' · ' : ''}
+                      {o.awbCode ? `AWB: ${o.awbCode}` : ''}
+                    </p>
+                  )}
                 </div>
-              ))
+                );
+              })
             )}
           </div>
         )}

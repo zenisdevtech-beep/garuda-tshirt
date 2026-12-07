@@ -25,6 +25,7 @@ interface OrderDTO {
   paymentStatus: string;
   orderStatus: string;
   awbCode: string | null;
+  courierName?: string | null;
   createdAt: string;
   items: OrderItemDTO[];
 }
@@ -226,8 +227,12 @@ function AccountContent() {
                       </p>
                     ))}
                   </div>
-                  {order.awbCode && (
-                    <p className="text-xs text-garud-teal font-semibold">Tracking AWB: {order.awbCode}</p>
+                  {(order.awbCode || order.courierName) && (
+                    <p className="text-xs text-garud-teal font-semibold">
+                      {order.courierName ? `Courier: ${order.courierName}` : ''}
+                      {order.courierName && order.awbCode ? ' · ' : ''}
+                      {order.awbCode ? `Tracking AWB: ${order.awbCode}` : ''}
+                    </p>
                   )}
                   <Link href={`/order-success/${order.orderNumber}`} className="text-xs text-garud-teal underline font-semibold mt-2 inline-block">
                     View Full Order Details →
