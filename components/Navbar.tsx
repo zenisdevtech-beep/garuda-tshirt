@@ -74,12 +74,12 @@ export default function Navbar() {
             : 'bg-garud-cream border-b border-garud-cream-border/70'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-[120px] flex items-center justify-between gap-6">
           {/* Left: Mobile Menu + Brand Logo */}
           <div className="flex items-center gap-3 flex-shrink-0">
             <button
               onClick={() => setMenuOpen(true)}
-              className="text-garud-teal hover:text-garud-ochre transition-colors lg:hidden p-1"
+              className="text-garud-teal hover:text-garud-ochre transition-colors lg:hidden p-1.5 -ml-1.5"
               aria-label="Open menu"
             >
               <Menu size={22} />
@@ -87,21 +87,18 @@ export default function Navbar() {
 
             <Link
               href="/"
-              className="flex items-center gap-2.5 group focus:outline-none"
+              className="flex items-center justify-center group focus:outline-none py-1"
               aria-label="Garuda Home"
             >
-              <div className="relative h-12 w-14 flex-shrink-0">
+              <div className="relative h-16 w-16 sm:h-[100px] sm:w-[100px] flex-shrink-0">
                 <Image
                   src="/images/garud-logo.png"
                   alt="Garuda Logo"
                   fill
-                  className="object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="object-contain object-center transition-transform duration-300 group-hover:scale-105"
                   priority
                 />
               </div>
-              <span className="font-display text-2xl tracking-[0.22em] text-garud-teal font-bold hidden sm:inline">
-                GARUDA
-              </span>
             </Link>
           </div>
 
@@ -255,12 +252,11 @@ export default function Navbar() {
       {/* Mobile Menu Overlay */}
       {menuOpen && (
         <div className="fixed inset-0 z-50 bg-garud-cream flex flex-col">
-          <div className="flex justify-between items-center px-6 h-[72px] border-b border-garud-cream-border">
-            <div className="flex items-center gap-2">
-              <div className="relative h-11 w-14">
-                <Image src="/images/garud-logo.png" alt="Garuda Logo" fill className="object-contain" />
+          <div className="flex justify-between items-center px-6 h-20 border-b border-garud-cream-border">
+            <div className="flex items-center">
+              <div className="relative h-14 w-14">
+                <Image src="/images/garud-logo.png" alt="Garuda Logo" fill className="object-contain object-center" />
               </div>
-              <span className="font-display text-xl tracking-[0.22em] text-garud-teal font-bold">GARUDA</span>
             </div>
             <button onClick={() => setMenuOpen(false)} className="text-garud-teal hover:text-garud-teal-light transition-colors">
               <X size={24} />

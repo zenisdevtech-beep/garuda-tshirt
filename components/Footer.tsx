@@ -35,12 +35,12 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="inline-block mb-4 group">
-              <div className="relative h-20 w-24">
+              <div className="relative h-28 w-28 sm:h-32 sm:w-32">
                 <Image
                   src="/images/garud-logo-cream.png"
                   alt="Garuda Logo"
                   fill
-                  className="object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="object-contain object-left transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
             </Link>

@@ -83,9 +83,6 @@ export default function Hero() {
                   priority
                 />
               </div>
-              <p className="text-garud-cream/70 text-[10px] tracking-mega uppercase font-semibold mt-4">
-                Est. 2024 · Bharat
-              </p>
             </div>
           </motion.div>
         </div>
